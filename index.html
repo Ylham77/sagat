@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="tk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>часы</title>
+  <style>
+    :root { color-scheme: dark; }
+    body{
+      margin:0; min-height:100vh;
+      display:flex; align-items:center; justify-content:center;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(circle at top, #1f2937, #0b1020);
+      color:#e5e7eb;
+    }
+    .card{
+      padding:32px 28px;
+      border-radius:18px;
+      background: rgba(255,255,255,0.06);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+      text-align:center;
+      width:min(520px, 92vw);
+    }
+    .title{ font-size:14px; letter-spacing:0.12em; text-transform:uppercase; opacity:.8; }
+    #time{ font-size:64px; font-weight:700; margin:10px 0 6px; }
+    #date{ font-size:16px; opacity:.85; }
+    .hint{ margin-top:18px; font-size:12px; opacity:.65; }
+    button{
+      margin-top:18px;
+      padding:10px 14px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,0.15);
+      background: rgba(255,255,255,0.08);
+      color:inherit;
+      cursor:pointer;
+    }
+    button:hover{ background: rgba(255,255,255,0.12); }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="title">SAGAT</div>
+    <div id="time">--:--:--</div>
+    <div id="date">---</div>
+    <button id="toggle">24 sagat görnüşi: ON</button>
+    <div class="hint">Soňky täzeleniş: her 1 sekunt</div>
+  </div>
+
+  <script>
+    const timeEl = document.getElementById("time");
+    const dateEl = document.getElementById("date");
+    const toggleBtn = document.getElementById("toggle");
+
+    let use24h = true;
+
+    function pad(n){ return String(n).padStart(2, "0"); }
+
+    function formatTime(d){
+      let h = d.getHours();
+      const m = d.getMinutes();
+      const s = d.getSeconds();
+
+      if (use24h) {
+        return `${pad(h)}:${pad(m)}:${pad(s)}`;
+      } else {
+        const ampm = h >= 12 ? "PM" : "AM";
+        h = h % 12; if (h === 0) h = 12;
+        return `${pad(h)}:${pad(m)}:${pad(s)} ${ampm}`;
+      }
+    }
+
+    function formatDate(d){
+      const days = ["Ýekşenbe","Duşenbe","Sişenbe","Çarşenbe","Penşenbe","Anna","Şenbe"];
+      const months = ["Ýanwar","Fewral","Mart","Aprel","Maý","Iýun","Iýul","Awgust","Sentýabr","Oktýabr","Noýabr","Dekabr"];
+      return `${days[d.getDay()]}, ${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`;
+    }
+
+    function tick(){
+      const now = new Date();
+      timeEl.textContent = formatTime(now);
+      dateEl.textContent = formatDate(now);
+    }
+
+    toggleBtn.addEventListener("click", () => {
+      use24h = !use24h;
+      toggleBtn.textContent = `24 sagat görnüşi: ${use24h ? "ON" : "OFF"}`;
+      tick();
+    });
+
+    tick();
+    setInterval(tick, 1000);
+  </script>
+</body>
+</html>
